@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Nasrullah Car Racing Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wrapper">
+    <h1>Nasrullah Car Racing</h1>
+    <div id="hud">
+      <span>Score: <b id="score">0</b></span>
+      <span>Best: <b id="best">0</b></span>
+      <span>Speed: <b id="speed">0</b> km/h</span>
+    </div>
+    <div id="gameBox">
+      <canvas id="game" width="360" height="560"></canvas>
+      <div id="overlay">
+        <h2 id="overlayTitle">Car Racing</h2>
+        <p id="overlayText">Press Start to play</p>
+        <button id="startBtn">Start</button>
+      </div>
+    </div>
+    <div id="controls">
+      <button id="leftBtn">&#9664; Left</button>
+      <button id="rightBtn">Right &#9654;</button>
+    </div>
+    <p class="hint">Keyboard: Arrow keys or A / D. On phone use the buttons or tap left and right side of the road.</p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,323 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexa Studio | Professional Solutions</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: #0f0f1a;
-    color: #e8e8f0;
-    line-height: 1.6;
-  }
-
-  /* NAVBAR */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 6%;
-    background: rgba(15,15,26,0.85);
-    backdrop-filter: blur(12px);
-    z-index: 1000;
-    transition: 0.3s;
-  }
-  nav.scrolled { padding: 12px 6%; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-  .logo { font-size: 1.5rem; font-weight: 700; color: #7c5cff; letter-spacing: 1px; }
-  .logo span { color: #e8e8f0; }
-  .nav-links { display: flex; gap: 30px; list-style: none; }
-  .nav-links a {
-    color: #e8e8f0; text-decoration: none; font-weight: 500;
-    position: relative; transition: 0.3s;
-  }
-  .nav-links a::after {
-    content: ''; position: absolute; bottom: -6px; left: 0;
-    width: 0; height: 2px; background: #7c5cff; transition: 0.3s;
-  }
-  .nav-links a:hover { color: #7c5cff; }
-  .nav-links a:hover::after { width: 100%; }
-  .menu-btn { display: none; font-size: 1.8rem; background: none; border: none; color: #e8e8f0; cursor: pointer; }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: center;
-    text-align: center; padding: 0 6%;
-    background: radial-gradient(circle at 50% 40%, rgba(124,92,255,0.18), transparent 60%);
-  }
-  .hero h1 {
-    font-size: clamp(2.2rem, 6vw, 4.2rem);
-    font-weight: 800; margin-bottom: 20px; line-height: 1.1;
-  }
-  .hero h1 span {
-    background: linear-gradient(90deg, #7c5cff, #22d3ee);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .hero p {
-    font-size: 1.15rem; max-width: 620px;
-    color: #a0a0b8; margin-bottom: 36px;
-  }
-  .btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-  .btn {
-    padding: 14px 32px; border-radius: 50px; font-weight: 600;
-    font-size: 1rem; cursor: pointer; border: none; text-decoration: none;
-    transition: 0.3s;
-  }
-  .btn-primary {
-    background: linear-gradient(90deg, #7c5cff, #22d3ee);
-    color: #0f0f1a;
-  }
-  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(124,92,255,0.4); }
-  .btn-outline {
-    background: transparent; color: #e8e8f0;
-    border: 2px solid #7c5cff;
-  }
-  .btn-outline:hover { background: #7c5cff; color: #0f0f1a; }
-
-  /* SECTIONS */
-  section { padding: 100px 6%; }
-  .section-title {
-    text-align: center; font-size: clamp(1.8rem, 4vw, 2.6rem);
-    font-weight: 800; margin-bottom: 15px;
-  }
-  .section-title span { color: #7c5cff; }
-  .section-sub {
-    text-align: center; color: #a0a0b8; max-width: 550px;
-    margin: 0 auto 60px;
-  }
-
-  /* SERVICES */
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px; max-width: 1150px; margin: 0 auto;
-  }
-  .card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 18px; padding: 35px 28px;
-    transition: 0.35s; position: relative; overflow: hidden;
-  }
-  .card::before {
-    content: ''; position: absolute; top: 0; left: 0;
-    width: 100%; height: 3px;
-    background: linear-gradient(90deg, #7c5cff, #22d3ee);
-    transform: scaleX(0); transform-origin: left; transition: 0.35s;
-  }
-  .card:hover { transform: translateY(-8px); border-color: rgba(124,92,255,0.4); }
-  .card:hover::before { transform: scaleX(1); }
-  .card .icon {
-    font-size: 2.2rem; margin-bottom: 18px;
-    width: 60px; height: 60px; display: flex;
-    align-items: center; justify-content: center;
-    background: rgba(124,92,255,0.12); border-radius: 14px;
-  }
-  .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
-  .card p { color: #a0a0b8; font-size: 0.95rem; }
-
-  /* ABOUT */
-  .about-wrap {
-    max-width: 1100px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 60px; align-items: center;
-  }
-  .about-text h2 { font-size: 2rem; margin-bottom: 20px; }
-  .about-text h2 span { color: #7c5cff; }
-  .about-text p { color: #a0a0b8; margin-bottom: 18px; }
-  .stats { display: flex; gap: 35px; margin-top: 30px; flex-wrap: wrap; }
-  .stat h3 { font-size: 2rem; color: #22d3ee; }
-  .stat p { font-size: 0.85rem; color: #a0a0b8; }
-  .about-visual {
-    height: 340px; border-radius: 22px;
-    background: linear-gradient(135deg, rgba(124,92,255,0.25), rgba(34,211,238,0.15));
-    border: 1px solid rgba(255,255,255,0.1);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 5rem;
-  }
-
-  /* CONTACT */
-  .contact-form {
-    max-width: 620px; margin: 0 auto;
-    display: flex; flex-direction: column; gap: 18px;
-  }
-  .contact-form input,
-  .contact-form textarea {
-    padding: 15px 18px; border-radius: 12px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: #e8e8f0; font-size: 1rem; font-family: inherit;
-    outline: none; transition: 0.3s;
-  }
-  .contact-form input:focus,
-  .contact-form textarea:focus {
-    border-color: #7c5cff; background: rgba(124,92,255,0.08);
-  }
-  .contact-form textarea { min-height: 140px; resize: vertical; }
-  .form-msg { text-align: center; color: #22d3ee; font-weight: 600; display: none; }
-
-  /* FOOTER */
-  footer {
-    text-align: center; padding: 35px 6%;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    color: #a0a0b8; font-size: 0.9rem;
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 820px) {
-    .about-wrap { grid-template-columns: 1fr; }
-    .about-visual { height: 240px; }
-  }
-  @media (max-width: 700px) {
-    .menu-btn { display: block; }
-    .nav-links {
-      position: absolute; top: 100%; right: 0;
-      flex-direction: column; gap: 0;
-      background: #15152a; width: 220px;
-      padding: 10px 0; border-radius: 0 0 12px 12px;
-      transform: translateX(120%); transition: 0.35s;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-    }
-    .nav-links.open { transform: translateX(0); }
-    .nav-links li { width: 100%; }
-    .nav-links a { display: block; padding: 14px 25px; }
-    .nav-links a::after { display: none; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JeetoWin Clone - Demo</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav id="navbar">
-  <div class="logo">Nexa<span>Studio</span></div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="menu-btn" id="menuBtn">☰</button>
-</nav>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">JEETOWIN <span class="demo-tag">DEMO</span></div>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#promotions">Promotions</a>
+    </nav>
+    <div class="auth-buttons">
+      <button id="loginBtn" class="btn-outline">Login</button>
+      <button id="registerBtn" class="btn-primary">Register</button>
+    </div>
+  </header>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <h1>Hum Banate Hain <span>Digital Experiences</span></h1>
-  <p>Professional websites, branding aur digital solutions jo aap ke business ko agle level par le jaayein.</p>
-  <div class="btns">
-    <a href="#contact" class="btn btn-primary">Shuru Karein</a>
-    <a href="#services" class="btn btn-outline">Hamari Services</a>
-  </div>
-</section>
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Unveil the Secrets of Winning Slot Machines & Crash Games!</h1>
+    <p>Play demo games, explore features, and enjoy the experience — no real money involved.</p>
+    <button class="btn-primary hero-cta" onclick="scrollToGames()">Explore Games</button>
+  </section>
 
-<!-- SERVICES -->
-<section id="services">
-  <h2 class="section-title">Hamari <span>Services</span></h2>
-  <p class="section-sub">Aap ke business ki har zaroorat ke liye professional solutions.</p>
-  <div class="cards">
-    <div class="card">
-      <div class="icon">💻</div>
-      <h3>Web Development</h3>
-      <p>Modern, fast aur responsive websites jo har device par perfect chalein.</p>
+  <!-- Games Section -->
+  <section class="games-section" id="games">
+    <h2>Popular Demo Games</h2>
+    <div class="games-grid" id="gamesGrid">
+      <!-- Game cards JavaScript se load honge -->
     </div>
-    <div class="card">
-      <div class="icon">🎨</div>
-      <h3>UI/UX Design</h3>
-      <p>User-friendly aur attractive designs jo visitors ko engage rakhein.</p>
-    </div>
-    <div class="card">
-      <div class="icon">📈</div>
-      <h3>Digital Marketing</h3>
-      <p>SEO, social media aur ads ke zariye apni reach barhayein.</p>
-    </div>
-    <div class="card">
-      <div class="icon">📱</div>
-      <h3>Mobile Apps</h3>
-      <p>iOS aur Android ke liye high-quality mobile applications.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🛒</div>
-      <h3>E-Commerce</h3>
-      <p>Complete online stores jo sales barhane ke liye design kiye gaye hain.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🔧</div>
-      <h3>Maintenance</h3>
-      <p>Websites ki regular updates, security aur performance monitoring.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <h2 class="section-title">Hamare <span>Baare Mein</span></h2>
-  <p class="section-sub">5+ saal ka tajurba, sainkron khush clients.</p>
-  <div class="about-wrap">
-    <div class="about-text">
-      <h2>Hum <span>Creativity</span> aur <span>Technology</span> ko milate hain</h2>
-      <p>Nexa Studio ek professional digital agency hai jo businesses ko online grow karne mein madad karti hai. Hum quality, innovation aur client satisfaction par yaqeen rakhte hain.</p>
-      <p>Chhote startups se le kar bade enterprises tak, hum har client ke liye customized solutions banate hain.</p>
-      <div class="stats">
-        <div class="stat"><h3>150+</h3><p>Projects</p></div>
-        <div class="stat"><h3>98%</h3><p>Satisfaction</p></div>
-        <div class="stat"><h3>5+</h3><p>Years</p></div>
+  <!-- Promotions (Static) -->
+  <section class="promotions" id="promotions">
+    <h2>Demo Promotions</h2>
+    <div class="promo-cards">
+      <div class="promo-card">
+        <h3>🎁 Welcome Bonus</h3>
+        <p>Get 100% demo credits on your first signup. (No real value)</p>
+      </div>
+      <div class="promo-card">
+        <h3>🎡 Daily Spin</h3>
+        <p>Spin the demo wheel daily for extra virtual coins.</p>
       </div>
     </div>
-    <div class="about-visual">🚀</div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 JeetoWin Clone — Educational Demo Only. No real gambling.</p>
+  </footer>
+
+  <!-- Auth Modal (Login/Register) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <span class="close-modal" id="closeModal">&times;</span>
+      
+      <!-- Login Form -->
+      <div id="loginForm">
+        <h2>Login (Demo)</h2>
+        <input type="text" placeholder="Phone Number" id="loginPhone">
+        <input type="password" placeholder="Password" id="loginPassword">
+        <button class="btn-primary" onclick="demoLogin()">Login</button>
+      </div>
+
+      <!-- Register Form -->
+      <div id="registerForm" style="display:none;">
+        <h2>Register (Demo)</h2>
+        <input type="text" placeholder="Phone Number (03XXXXXXXXX)" id="regPhone">
+        <input type="password" placeholder="Password" id="regPassword">
+        <input type="text" placeholder="Invitation Code (Optional)" id="regInvite">
+        <label class="checkbox-label">
+          <input type="checkbox" id="ageCheck"> I am over 18 years old
+        </label>
+        <button class="btn-primary" onclick="demoRegister()">Register</button>
+      </div>
+    </div>
   </div>
-</section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <h2 class="section-title">Rabta <span>Karein</span></h2>
-  <p class="section-sub">Apna project discuss karne ke liye hamein message bhejein.</p>
-  <form class="contact-form" id="contactForm">
-    <input type="text" placeholder="Aap ka naam" required>
-    <input type="email" placeholder="Aap ka email" required>
-    <textarea placeholder="Aap ka message..." required></textarea>
-    <button type="submit" class="btn btn-primary">Message Bhejein</button>
-    <p class="form-msg" id="formMsg">✅ Shukriya! Aap ka message bhej diya gaya hai.</p>
-  </form>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  © 2026 NexaStudio. Tamam huqooq mahfooz hain.
-</footer>
-
-<script>
-  // Navbar scroll effect
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-  });
-
-  // Mobile menu toggle
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinks = document.getElementById('navLinks');
-  menuBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
-
-  // Close menu on link click
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
-  });
-
-  // Contact form
-  const form = document.getElementById('contactForm');
-  const formMsg = document.getElementById('formMsg');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    formMsg.style.display = 'block';
-    form.reset();
-    setTimeout(() => { formMsg.style.display = 'none'; }, 4000);
-  });
-</script>
+  <script src="script.js"></script>
 </body>
-</html>
+ </html>
